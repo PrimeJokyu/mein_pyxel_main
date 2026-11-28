@@ -19,7 +19,7 @@ def update():
     pass
 
 def drow():
-    pyxel.cls(12)#青い背景
+    pyxel.cls(0)#黒い背景
 
     #顔（ピーチ色の円）
 
