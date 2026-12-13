@@ -1,5 +1,6 @@
 #pyxel edit ./mein0002/my_game.pyxres
 #python -m pyxel edit ./mein0002/my_game.pyxres
+import os
 import pyxel
 import math
 
@@ -229,9 +230,17 @@ def draw():
 
 if __name__ == "__main__":
     pyxel.init(160, 120, fps=30)
-    try:
-        pyxel.load("my_game.pyxres")
-        pyxel.playm(0, loop=True)
-    except Exception:
-        pass
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    candidates = [
+        os.path.join(base_dir, "my_game1.pyxres"),
+        os.path.join(base_dir, "..", "main", "my_game1.pyxres"),
+    ]
+    for path in candidates:
+        if os.path.exists(path):
+            pyxel.load(path)
+            try:
+                pyxel.playm(0, loop=True)
+            except BaseException:
+                pass
+            break
     pyxel.run(update, draw)

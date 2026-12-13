@@ -1,8 +1,16 @@
-#python -m pyxel edit ./mein0002/my_game.pyxres
+#python -m pyxel edit ./mein0002/my_game1.pyxres
+import os
 import pyxel
 
 pyxel.init(160, 120, fps=30)
-pyxel.load("my_game.pyxres")
+base_dir = os.path.dirname(os.path.abspath(__file__))
+for path in (
+    os.path.join(base_dir, "my_game1.pyxres"),
+    os.path.join(base_dir, "..", "main", "my_game1.pyxres"),
+):
+    if os.path.exists(path):
+        pyxel.load(path)
+        break
 
 ball_speed = 3
 
