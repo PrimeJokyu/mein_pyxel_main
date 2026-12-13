@@ -74,6 +74,6 @@ def draw():
         pyxel.circ(item["x"], item["y"], item["radius"], item["color"])
 
     # スコア表示
-    pyxel.text(5, 5, f"Score: {score}", 7)
+    pyxel.text(5, 5, f"score: {score}", 7)
 
 pyxel.run(update, draw)
